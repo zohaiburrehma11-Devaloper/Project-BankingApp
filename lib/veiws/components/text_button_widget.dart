@@ -5,8 +5,9 @@ import 'package:project_2/veiws/utills/constants/colors.dart';
 
 
 class TextButtonWidget extends StatelessWidget {
-  const TextButtonWidget({super.key, required this.Navigate});
+  const TextButtonWidget({super.key, required this.Navigate,required this.text_1});
 final VoidCallback Navigate;
+final String text_1;
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -19,7 +20,7 @@ final VoidCallback Navigate;
           borderRadius: BorderRadius.circular(15),
         ),
         child: Center(
-            child:TextWidget(data: 'Sign in',fontSize: 17,textcolor: Apps_Color.DefaultColor,),
+            child:TextWidget(data: text_1,fontSize: 17,textcolor: Apps_Color.DefaultColor,),
           ),
       ),
     );

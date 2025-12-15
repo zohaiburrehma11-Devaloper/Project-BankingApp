@@ -3,22 +3,21 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:project_2/veiws/utills/constants/colors.dart';
 
 class TextformfeildWidget extends StatefulWidget {
-   TextformfeildWidget({super.key, required this.text, required this.preicon,required this.posticon, required this.iconcolor,required this.N_controller, this.tap,  this.isPassword=false,});
+   TextformfeildWidget({super.key, required this.text, required this.preicon, this.posticon=Icons.person, required this.iconcolor,required this.N_controller,required this.tap,  });
    final String text;
    final IconData preicon;
    final IconData posticon;
    final Color iconcolor;
    final TextEditingController N_controller;
    final VoidCallback? tap;
-   final bool isPassword;
 
    @override
   State<TextformfeildWidget> createState() => _TextformfeildWidgetState();
 }
 
 class _TextformfeildWidgetState extends State<TextformfeildWidget> {
-   int selected=0;
-   bool hide=true;
+
+   bool issecure=true;
 
   @override
   Widget build(BuildContext context) {
@@ -31,8 +30,8 @@ class _TextformfeildWidgetState extends State<TextformfeildWidget> {
         border: Border.all(color:Apps_Color.Natural_2 ),
       ),
       child: TextFormField(
+        obscureText: issecure,
         controller: widget.N_controller,
-        obscureText: widget.isPassword?hide:false,
         decoration: InputDecoration(
          border: InputBorder.none,
           hintStyle: GoogleFonts.poppins(
@@ -41,16 +40,24 @@ class _TextformfeildWidgetState extends State<TextformfeildWidget> {
           ),
           hintText: widget.text,
           prefixIcon: Icon(widget.preicon,color:widget.iconcolor,),
-          suffixIcon: widget.isPassword? InkWell(
-            onTap: (){
-              setState(() {
-                hide=!hide;
-              });
+          suffixIcon:IconButton(
+              onPressed: (){
+                if(issecure==true)
+                {
+                  issecure=false;
+                  setState(() {
 
-            },
-              child: Icon(
-                hide?widget.posticon:Icons.visibility,color:widget.iconcolor),
-          ):Icon(Icons.person)
+                  });
+                }
+                else
+                {
+                  issecure=true;
+                  setState(() {
+
+                  });
+                }
+              },
+              icon: Icon( issecure== true?widget.posticon:Icons.visibility))
         ),
       ),
     );
